@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="An anonymized case study of AI-assisted payment requests. Explore four fictional examples of checks that keep decisions with a human reviewer.">
+<title>Paper to Ledger · A payment review case study</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23114f41'/%3E%3Cpath d='M8 16l6 6 10-12' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="checks.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <a class="brand" href="./">
+    <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="9" fill="#115443"/>
+      <path d="M10 8h13l4 4v16H10z M22 8v6h5 M14 14h4 M14 18h8 M14 22h6" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>Paper to Ledger</a>
+  <a href="#story">Case study</a>
+  <a href="https://github.com/0x7dfa359zu/paper-to-ledger">GitHub ↗</a>
+</nav></header>
+<main>
+  <section class="intro">
+    <p class="kicker">AI-assisted accounting</p>
+    <h1>Same amount. <em>Same invoice?</em></h1>
+    <p>See how we check payment requests without letting an AI merge two records on its own.</p>
+  </section>
+  <section aria-label="Interactive review examples" class="lab">
+    <div id="cases" role="group" aria-label="Choose an example"></div>
+    <div class="bench">
+      <div class="papers">
+        <div class="compare">
+          <article id="previous" class="paper"></article>
+          <div class="separator" aria-hidden="true">↔</div>
+          <article id="current" class="paper"></article>
+        </div>
+        <p class="caption">Fictional records · Fixed field values · No API calls</p>
+      </div>
+      <aside aria-live="polite" aria-atomic="true">
+        <p class="eyebrow"><span></span> Human review</p>
+        <h2 id="result"></h2>
+        <p id="reason"></p>
+        <div class="next"><strong>Reviewer action</strong><p id="action"></p></div>
+        <button type="button" id="next">Next example <span>→</span></button>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to compare examples or read the case study below.</noscript>
+  </section>
+  <article id="story">
+    <p class="kicker">Field notes</p>
+    <h2>Keeping paper in the process</h2>
+    <p>I run a business in Japan. Some colleagues submit handwritten payment requests. Others take a photo on their phone. I wanted to remove repeated typing without asking either group to change how they work.</p>
+    <p>I defined the rules and handled acceptance testing. AI assistants wrote the code. One requirement mattered more than a perfect-looking spreadsheet. Even if two requests have the same amount, the reviewer must still be able to see both originals.</p>
+    <h3>From a scan to a journal entry</h3>
+    <p>A scan or photo arrives in a Drive inbox. A language model reads the document. Apps Script routes the request for review and keeps the record in Sheets. A person checks exceptions and signs off before approved entries go to accounting software.</p>
+    <p>The examples above start after extraction. They use a simplified set of checks on fictional data. This page cannot read private files, authorize a payment or connect to the internal system.</p>
+    <h3>What changed</h3>
+    <p>We reassigned three staff members to other work. Three people working eight hours a day for twenty days represent 480 staff-hours of monthly capacity. That estimate describes the roles we reassigned. Actual hours saved on payment processing may differ.</p>
+    <h3>What I would test with Grok</h3>
+    <p>Can the model leave an unreadable total blank when another document suggests a plausible number? I would test this on fictional Japanese forms, track how often the model invents a value and check whether reviewers can trace a warning back to its source. This evaluation is planned.</p>
+    <div class="reading">
+      <a href="https://github.com/0x7dfa359zu/paper-to-ledger">Read the case and tests ↗</a>
+      <a href="https://0x7dfa359zu.github.io/post2test/">Try Post2Test ↗</a>
+    </div>
+  </article>
+</main>
+</body>
+</html>
