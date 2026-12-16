@@ -1,0 +1,8 @@
+[
+{"row":"A","invoice":45000,"request":54000,"status":"mismatch"},
+{"row":"B","invoice":null,"request":83500,"status":"unreadable"},
+{"row":"C","invoice":71840,"request":71840,"status":"match"},
+{"row":"D","invoice":null,"request":69200,"status":"unreadable"},
+{"row":"E","invoice":120600,"request":120600,"status":"match"},
+{"row":"F","invoice":null,"request":39050,"status":"unreadable"}
+]

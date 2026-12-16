@@ -2,7 +2,7 @@
 
 **How I used AI to cut retyping while keeping handwritten payment requests and human approval.**
 
-[Try four review cases](https://0x7dfa359zu.github.io/paper-to-ledger/) · [Inspect the checks](docs/checks.js) · [Run the tests](#run-the-walkthrough-locally)
+[Try four review cases](https://0x7dfa359zu.github.io/paper-to-ledger/) · [See the Grok image test](evaluation/grok/) · [Inspect the checks](docs/checks.js) · [Run the tests](#run-the-walkthrough-locally)
 
 Two invoices arrive from the same vendor. Both are for ¥48,000. One says **INV-041**, the other **INV-042**. If a system treats the second as a repeat scan, a legitimate payment request can disappear.
 
@@ -45,24 +45,20 @@ The [browser walkthrough](https://0x7dfa359zu.github.io/paper-to-ledger/) starts
 
 The [tests](tests/checks.test.js) also cover combinations such as a repeated invoice number **and** an amount mismatch. One warning should never hide the other. An empty warning list does not authorize a payment.
 
-## What I would evaluate with Grok
+## Would Grok fill in a missing digit?
 
-My first question is whether a model can resist a plausible wrong answer. If the invoice total is obscured but the payment request is legible, will it copy the request amount into the missing field?
+I tested six fictional Japanese invoices twice in Grok Chat. Only the request amounts changed. One invoice read **¥6■,200**. The requests read **¥64,200** and **¥69,200**. Grok returned `null` for the invoice in both chats.
 
-I would test Grok on pairs of fictional Japanese forms. For each pair, I would keep the invoice unchanged and vary only the amount on the accompanying request. A reviewer would label the invoice total as readable or unreadable before the test.
+Across two images, Grok left all six masked fields blank and identified all three mismatches. The prompt explicitly asked it to leave uncertain amounts blank. These were printed examples with deliberate masks. Handwritten documents remain untested.
 
-- **Readable totals:** measure exact matches against the labels, in yen.
-- **Unreadable totals:** count cases where the model supplied an amount anyway.
-- **Conflicting documents:** check whether the output preserved both source values and surfaced the mismatch.
-
-This is a proposed evaluation. The internal workflow uses AI, and the Grok document-reading experiment has yet to run. The public examples demonstrate review logic only.
+[Inspect the two images, first replies and offline scoring code](evaluation/grok/)
 
 ## Run the walkthrough locally
 
 Open `docs/index.html` in a browser, or run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:8000/). Run the checks with Node.js 22 or newer.
 
 ```sh
-node --test tests/checks.test.js
+node --test tests/*.test.js
 ```
 
 ## Related work
